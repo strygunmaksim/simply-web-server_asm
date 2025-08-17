@@ -111,7 +111,7 @@ error_sock_len = $ - error_sock
 
 respone_plt db "HTTP/1.1 200 OK", 13, 10
             db "Content-Type: text/html; charset=utf-8", 13, 10
-			;;db "Connection: close", 13, 10
+			db "Connection: close", 13, 10
 			db 13,10
 			db "<h1>HELLO simply!</h2>", 10
 respone_plt_len = $ - respone_plt
@@ -140,6 +140,7 @@ main:
 	cmp rax, 0
 	jl socket_error
 
+next_accept:
 	print STD_OUT, accept_sock_msg, accept_sock_msg_len
 	accept [fd_sock], clientaddr.sin_family, client_len
 	cmp rax, 0
@@ -148,7 +149,7 @@ main:
 	mov qword [cl_conn], rax
 
 	print [cl_conn], respone_plt, respone_plt_len
-
+	jmp next_accept
 
 	print STD_OUT, ok_msg, ok_mgs_len
 	
