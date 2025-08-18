@@ -111,9 +111,9 @@ error_sock_len = $ - error_sock
 
 respone_plt db "HTTP/1.1 200 OK", 13, 10
             db "Content-Type: text/html; charset=utf-8", 13, 10
-			db "Connection: close", 13, 10
+			;;db "Connection: close", 13, 10
 			db 13,10
-			db "<h1>HELLO simply!</h2>", 10
+			db "<h1>HELLO NIkita!</h2>", 10
 respone_plt_len = $ - respone_plt
 
 
@@ -147,8 +147,8 @@ next_accept:
 	jl socket_error
 
 	mov qword [cl_conn], rax
-
 	print [cl_conn], respone_plt, respone_plt_len
+	close_sock [cl_conn]
 	jmp next_accept
 
 	print STD_OUT, ok_msg, ok_mgs_len
